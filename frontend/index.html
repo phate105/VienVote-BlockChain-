@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="application-name" content="VienVote">
+  <meta name="description" content="Tìm cuộc bầu cử, tham gia bỏ phiếu và tra cứu kết quả trên VienVote.">
+  <title>Tổng quan</title>
+  <script src="/js/theme.js"></script>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/dashboard.css">
+  <script type="module" src="/js/dashboard.js"></script>
+</head>
+<body>
+  <header id="site-header"></header>
+  <main id="main-content" class="container">
+    <div class="page-heading">
+      <h1>Tổng quan</h1>
+      <a id="dashboard-create-link" class="button primary with-icon add-action" href="/pages/admin.html#create-election" hidden>Tạo cuộc bầu cử</a>
+    </div>
+    <form action="/pages/elections.html" method="get" class="home-search panel" role="search" aria-label="Tìm cuộc bầu cử">
+      <label for="home-search">Tìm cuộc bầu cử</label>
+      <input id="home-search" name="q" type="search" placeholder="Tên hoặc mã cuộc bầu cử">
+      <button type="submit">Tìm</button>
+    </form>
+    <p id="page-status" class="notice" role="status">Đang tải dữ liệu…</p>
+    <div id="page-content" hidden>
+      <nav class="dashboard-metrics" aria-label="Thống kê theo trạng thái bầu cử">
+        <a class="dashboard-metric" href="/pages/elections.html"><strong id="metric-all">—</strong><span>Tất cả</span></a>
+        <a class="dashboard-metric" href="/pages/elections.html?status=0"><strong id="metric-upcoming">—</strong><span>Sắp diễn ra</span></a>
+        <a class="dashboard-metric" href="/pages/elections.html?status=1"><strong id="metric-active">—</strong><span>Đang diễn ra</span></a>
+        <a class="dashboard-metric" href="/pages/elections.html?status=2"><strong id="metric-ended">—</strong><span>Đã kết thúc</span></a>
+        <a class="dashboard-metric" href="/pages/elections.html?status=3"><strong id="metric-cancelled">—</strong><span>Đã hủy</span></a>
+      </nav>
+      <section class="module" aria-labelledby="recent-heading">
+        <div class="section-title">
+          <h2 id="recent-heading">Cuộc bầu cử gần đây</h2>
+          <a href="/pages/elections.html">Xem tất cả <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="table-scroll">
+          <table class="table-wide dashboard-election-table">
+            <thead><tr><th scope="col">ID</th><th scope="col">Tên cuộc bầu cử</th><th scope="col">Bắt đầu</th><th scope="col">Kết thúc</th><th scope="col">Trạng thái</th><th scope="col">Ứng cử viên</th><th scope="col">Số phiếu</th><th scope="col">Thao tác</th></tr></thead>
+            <tbody id="recent-elections"><tr><td colspan="8">Đang tải dữ liệu…</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+    <noscript><p>Bật JavaScript để sử dụng VienVote.</p></noscript>
+  </main>
+</body>
+</html>
+

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lịch sử bỏ phiếu của tôi</title>
+  <script src="/js/theme.js"></script>
+  <link rel="stylesheet" href="/css/style.css">
+  <script type="module" src="/js/personal.js"></script>
+</head>
+<body>
+  <header id="site-header"></header>
+  <main id="main-content" class="container" data-personal-history="">
+    <h1>Lịch sử bỏ phiếu của tôi</h1>
+    <p id="page-status" class="notice" role="status">Đang tải dữ liệu…</p>
+    <div id="page-content" hidden>
+      <p id="personal-note" class="notice" role="status" hidden></p>
+      <section id="personal-data" hidden>
+      
+        <p id="personal-count" class="record-count"></p>
+        <div class="table-scroll"><table class="table-wide">
+          <thead><tr><th scope="col">Election ID</th><th scope="col">Cuộc bầu cử</th><th scope="col">Giờ bỏ phiếu</th><th scope="col">Transaction Hash</th><th scope="col">Block</th><th scope="col">Giao dịch</th><th scope="col">Trạng thái cuộc bầu cử</th><th scope="col">Thao tác</th></tr></thead>
+          <tbody id="personal-rows"></tbody>
+        </table></div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

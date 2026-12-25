@@ -1,0 +1,12 @@
+node_modules/
+artifacts/
+cache/
+coverage/
+data/
+frontend/deployment.json
+frontend/deployment.json.tmp
+*.log
+
+
+# Ghi chú nội bộ để viết báo cáo
+REPORT_INFORMATION.md

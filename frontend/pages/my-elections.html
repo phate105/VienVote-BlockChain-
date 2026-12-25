@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cuộc bầu cử của tôi</title>
+  <script src="/js/theme.js"></script>
+  <link rel="stylesheet" href="/css/style.css">
+  <script type="module" src="/js/personal.js"></script>
+</head>
+<body>
+  <header id="site-header"></header>
+  <main id="main-content" class="container" >
+    <h1>Cuộc bầu cử của tôi</h1>
+    <p id="page-status" class="notice" role="status">Đang tải dữ liệu…</p>
+    <div id="page-content" hidden>
+      <p id="personal-note" class="notice" role="status" hidden></p>
+      <section id="personal-data" hidden>
+      <div id="toolbar" class="filter-bar">
+          <label for="personal-filter">Trạng thái</label>
+          <select id="personal-filter">
+            <option value="">Tất cả</option><option value="0">Sắp diễn ra</option><option value="1">Đang diễn ra</option>
+            <option value="2">Đã kết thúc</option><option value="3">Đã hủy</option>
+            <option value="unvoted">Chưa bỏ phiếu</option><option value="voted">Đã bỏ phiếu</option>
+          </select>
+        </div>
+        <p id="personal-count" class="record-count"></p>
+        <div class="table-scroll"><table class="table-wide">
+          <thead><tr><th scope="col">ID</th><th scope="col">Tên cuộc bầu cử</th><th scope="col">Bắt đầu</th><th scope="col">Kết thúc</th><th scope="col">Trạng thái</th><th scope="col">Quyền bỏ phiếu</th><th scope="col">Phiếu bầu</th><th scope="col">Thao tác</th></tr></thead>
+          <tbody id="personal-rows"></tbody>
+        </table></div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

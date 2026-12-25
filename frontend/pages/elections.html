@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Danh sách cuộc bầu cử</title>
+  <script src="/js/theme.js"></script>
+  <link rel="stylesheet" href="/css/style.css">
+  <script type="module" src="/js/elections.js"></script>
+</head>
+<body>
+  <header id="site-header"></header>
+  <main id="main-content" class="container">
+    <div class="page-heading">
+      <h1>Cuộc bầu cử</h1>
+      <a id="create-election-link" class="button primary with-icon add-action" href="/pages/admin.html#create-election" hidden>Tạo cuộc bầu cử</a>
+    </div>
+    <p id="page-status" class="notice" role="status">Đang tải dữ liệu…</p>
+    <div id="page-content" hidden>
+      <div id="toolbar" class="filter-bar">
+        <input type="search" id="election-search" aria-label="Tìm cuộc bầu cử" placeholder="Tìm ID hoặc tên">
+        <div class="filter-field">
+          <label for="status-filter">Trạng thái</label>
+          <select id="status-filter">
+            <option value="">Tất cả</option>
+            <option value="0">Sắp diễn ra</option>
+            <option value="1">Đang diễn ra</option>
+            <option value="2">Đã kết thúc</option>
+            <option value="3">Đã hủy</option>
+          </select>
+        </div>
+        <button id="election-clear" type="button">Xóa bộ lọc</button>
+      </div>
+      <p id="election-count" class="record-count" aria-live="polite"></p>
+      <div class="table-scroll">
+        <table class="table-wide">
+          <thead><tr><th scope="col">ID</th><th scope="col">Tên cuộc bầu cử</th><th scope="col">Bắt đầu</th><th scope="col">Kết thúc</th><th scope="col">Trạng thái</th><th scope="col">Ứng cử viên</th><th scope="col">Số phiếu</th><th scope="col">Thao tác</th></tr></thead>
+          <tbody id="election-list"><tr><td colspan="8">Đang tải dữ liệu…</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+    <noscript><p>Bật JavaScript để sử dụng VienVote.</p></noscript>
+  </main>
+</body>
+</html>

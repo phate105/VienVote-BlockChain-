@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kết quả bầu cử</title>
+  <script src="/js/theme.js"></script>
+  <link rel="stylesheet" href="/css/style.css">
+  <script type="module" src="/js/results.js"></script>
+</head>
+<body>
+  <header id="site-header"></header>
+  <main id="main-content" class="container">
+    <h1>Kết quả bầu cử</h1>
+    <p id="page-status" class="notice" role="status">Đang tải dữ liệu…</p>
+    <div id="page-content" hidden>
+      <div class="filter-bar">
+        <label for="election-select">Cuộc bầu cử</label>
+        <select id="election-select" disabled><option value="">Đang tải…</option></select>
+      </div>
+      <p id="results-note" class="notice" role="status" hidden></p>
+      <div id="official-results" class="split primary-split" hidden>
+        <section class="module" aria-labelledby="count-heading">
+          <h2 id="count-heading">Kiểm đếm theo ứng cử viên</h2>
+          <div class="table-scroll">
+            <table>
+              <thead><tr><th scope="col">ID</th><th scope="col">Họ tên</th><th scope="col">Số phiếu</th><th scope="col">Tỷ lệ</th></tr></thead>
+              <tbody id="result-candidates"><tr><td colspan="4">Đang tải dữ liệu…</td></tr></tbody>
+            </table>
+          </div>
+        </section>
+        <section class="module" aria-labelledby="result-heading">
+          <h2 id="result-heading">Kết quả chính thức</h2>
+          <div class="table-scroll">
+            <table class="info-table">
+              <thead><tr><th scope="col">Chỉ tiêu</th><th scope="col">Giá trị</th></tr></thead>
+              <tbody id="result-summary"><tr><td colspan="2">Đang tải dữ liệu…</td></tr></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+    <noscript><p>Bật JavaScript để sử dụng VienVote.</p></noscript>
+  </main>
+</body>
+</html>

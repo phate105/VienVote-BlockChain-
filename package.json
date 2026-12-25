@@ -1,0 +1,25 @@
+{
+  "name": "voting-system",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.13.0" },
+  "scripts": {
+    "start": "node scripts/start.js",
+    "test:persistence": "node scripts/test-persistence.js",
+    "compile": "hardhat compile",
+    "test": "npm run compile && node --test --test-concurrency=1 \"test/*.test.js\"",
+    "node": "hardhat node --network localNode --hostname 127.0.0.1 --port 8545",
+    "deploy": "npm run compile && node scripts/deploy.js",
+    "seed": "node scripts/seed.js",
+    "seed:more": "node scripts/seed-more.js",
+    "frontend": "node scripts/frontend.js"
+  },
+  "dependencies": {
+    "ethers": "6.16.0"
+  },
+  "devDependencies": {
+    "hardhat": "3.24.0",
+    "solc": "0.8.28"
+  }
+}

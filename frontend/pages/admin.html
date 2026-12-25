@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quản trị bầu cử</title>
+  <script src="/js/theme.js"></script>
+  <link rel="stylesheet" href="/css/style.css">
+  <script type="module" src="/js/admin.js"></script>
+</head>
+<body>
+  <header id="site-header"></header>
+  <main id="main-content" class="container">
+    <h1>Quản trị bầu cử</h1>
+    <p id="page-status" class="notice" role="status">Đang tải dữ liệu…</p>
+    <div id="page-content" hidden>
+      <p id="admin-access" class="notice" hidden></p>
+      <p id="transaction-status" class="notice" role="status" hidden></p>
+      <div id="admin-tools" hidden>
+        <details id="create-panel" class="disclosure">
+          <summary>Tạo cuộc bầu cử</summary>
+          <p id="chain-clock" class="chain-clock"></p>
+          <form id="create-election" class="panel form-grid">
+            <label for="election-name">Tên cuộc bầu cử</label>
+            <input id="election-name" name="name" required maxlength="120">
+            <label for="election-description">Mô tả</label>
+            <textarea id="election-description" name="description" rows="2" maxlength="800"></textarea>
+            <label for="start-time">Bắt đầu</label>
+            <input id="start-time" name="start" type="datetime-local" required>
+            <label for="end-time">Kết thúc</label>
+            <input id="end-time" name="end" type="datetime-local" required>
+            <div class="form-actions"><button class="primary" type="submit">Tạo cuộc bầu cử</button></div>
+          </form>
+        </details>
+        <section class="module" aria-labelledby="all-heading">
+          <div class="section-title">
+            <h2 id="all-heading">Danh sách cuộc bầu cử</h2>
+            <a href="/pages/transactions.html">Lịch sử giao dịch</a>
+          </div>
+          <div class="table-scroll">
+            <table class="table-wide">
+              <thead><tr><th scope="col">ID</th><th scope="col">Cuộc bầu cử</th><th scope="col">Bắt đầu</th><th scope="col">Kết thúc</th><th scope="col">Trạng thái</th><th scope="col">Ứng cử viên</th><th scope="col">Cử tri</th><th scope="col">Số phiếu</th><th scope="col">Thao tác</th></tr></thead>
+              <tbody id="admin-elections"><tr><td colspan="9">Đang tải dữ liệu…</td></tr></tbody>
+            </table>
+          </div>
+        </section>
+        <div class="section-title admin-management">
+          <h2>Quản lý danh sách</h2>
+          <div class="filter-bar">
+            <label for="election-select">Cuộc bầu cử</label>
+            <select id="election-select" disabled><option value="">Đang tải…</option></select>
+          </div>
+        </div>
+        <p id="management-note" class="notice" hidden></p>
+        <div id="management-tools" class="split" hidden>
+          <section class="module" aria-labelledby="candidate-heading">
+            <h2 id="candidate-heading">Ứng cử viên</h2>
+            <div class="filter-bar">
+              <input id="candidate-search" type="search" aria-label="Tìm ứng cử viên" placeholder="ID hoặc họ tên">
+              <select id="candidate-filter" aria-label="Trạng thái ứng cử viên"><option value="">Tất cả</option><option value="active">Đang hoạt động</option><option value="removed">Đã loại bỏ</option></select>
+              <button id="candidate-clear" type="button">Xóa bộ lọc</button><span id="candidate-count"></span>
+            </div>
+            <div class="manage-form" id="candidate-controls">
+              <form id="add-candidate" class="panel form-grid">
+                <label for="candidate-name">Họ tên</label>
+                <input id="candidate-name" name="name" required maxlength="120">
+                <label for="candidate-description">Mô tả</label>
+                <textarea id="candidate-description" name="description" rows="2" maxlength="800"></textarea>
+                <div class="form-actions"><button class="primary" type="submit">Thêm ứng cử viên</button></div>
+              </form>
+            </div>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th scope="col">ID</th><th scope="col">Họ tên</th><th scope="col">Mô tả</th><th scope="col">Trạng thái</th><th scope="col">Thao tác</th></tr></thead>
+                <tbody id="admin-candidates"><tr><td colspan="5">Đang tải dữ liệu…</td></tr></tbody>
+              </table>
+            </div>
+          </section>
+          <section class="module" aria-labelledby="voter-heading">
+            <h2 id="voter-heading">Cử tri</h2>
+            <div class="filter-bar">
+              <input id="voter-search" type="search" aria-label="Tìm địa chỉ ví" placeholder="Địa chỉ ví">
+              <select id="voter-filter" aria-label="Trạng thái cử tri"><option value="">Tất cả</option><option value="authorized">Được cấp quyền</option><option value="revoked">Đã thu hồi quyền</option><option value="voted">Đã bỏ phiếu</option><option value="unvoted">Chưa bỏ phiếu</option></select>
+              <button id="voter-clear" type="button">Xóa bộ lọc</button><span id="voter-count"></span>
+            </div>
+            <div class="manage-form" id="voter-controls">
+              <form id="authorize-voter" class="panel form-grid">
+                <label for="voter-address">Địa chỉ ví</label>
+                <input id="voter-address" name="address" required spellcheck="false" placeholder="0x…">
+                <div class="form-actions"><button class="primary" type="submit">Cấp quyền</button></div>
+              </form>
+            </div>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th scope="col">Địa chỉ ví</th><th scope="col">Quyền hiện tại</th><th scope="col">Phiếu bầu</th><th scope="col">Thao tác</th></tr></thead>
+                <tbody id="authorized-voters"><tr><td colspan="4">Đang tải dữ liệu…</td></tr></tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+    <noscript><p>Bật JavaScript để sử dụng VienVote.</p></noscript>
+    <dialog id="edit-dialog" aria-labelledby="edit-heading">
+      <h2 id="edit-heading"></h2>
+      <form id="edit-form" class="form-grid">
+        <label for="edit-name">Tên</label><input id="edit-name" name="name" required maxlength="120">
+        <label for="edit-description">Mô tả</label><textarea id="edit-description" name="description" maxlength="800"></textarea>
+        <label for="edit-start" class="edit-dates">Bắt đầu</label><input id="edit-start" class="edit-dates" name="start" type="datetime-local" step="1">
+        <label for="edit-end" class="edit-dates">Kết thúc</label><input id="edit-end" class="edit-dates" name="end" type="datetime-local" step="1">
+        <p id="edit-error" class="notice" role="status" hidden></p>
+        <div class="form-actions"><button id="edit-back" type="button">Quay lại</button> <button type="submit" class="primary">Lưu thay đổi</button></div>
+      </form>
+    </dialog>
+  </main>
+</body>
+</html>

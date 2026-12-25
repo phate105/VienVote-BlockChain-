@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bỏ phiếu</title>
+  <script src="/js/theme.js"></script>
+  <link rel="stylesheet" href="/css/style.css">
+  <script type="module" src="/js/voting.js"></script>
+</head>
+<body>
+  <header id="site-header"></header>
+  <main id="main-content" class="container">
+    <h1>Bỏ phiếu</h1>
+    <p id="page-status" class="notice" role="status">Đang tải dữ liệu…</p>
+    <div id="page-content" hidden>
+      <div class="filter-bar">
+        <label for="election-select">Cuộc bầu cử</label>
+        <select id="election-select" disabled><option value="">Đang tải…</option></select>
+        <a class="filter-end" href="/pages/elections.html">Danh sách cuộc bầu cử</a>
+      </div>
+      <p id="voting-selection-note" class="notice" role="status" hidden></p>
+      <div id="voting-details" class="split primary-split" hidden>
+        <section class="module" aria-labelledby="candidates-heading">
+          <h2 id="candidates-heading">Danh sách ứng cử viên</h2>
+          <form id="vote-form">
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th scope="col">Chọn</th><th scope="col">ID</th><th scope="col">Họ tên</th><th scope="col">Mô tả</th></tr></thead>
+                <tbody id="voting-candidates"><tr><td colspan="4">Đang tải dữ liệu…</td></tr></tbody>
+              </table>
+            </div>
+            <div class="form-footer">
+              <button class="primary" id="vote-button" type="submit" disabled>Tiếp tục</button>
+              <p id="voting-note"></p>
+              <p id="vote-picked" role="status" hidden></p>
+            </div>
+          </form>
+          <p id="transaction-status" class="notice" role="status" hidden></p>
+        </section>
+        <section class="module" aria-labelledby="details-heading">
+          <h2 id="details-heading">Thông tin cuộc bầu cử</h2>
+          <div class="table-scroll">
+            <table class="info-table">
+              <thead><tr><th scope="col">Thông tin</th><th scope="col">Giá trị</th></tr></thead>
+              <tbody id="voting-info"><tr><td colspan="2">Đang tải dữ liệu…</td></tr></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+    <noscript><p>Bật JavaScript để sử dụng VienVote.</p></noscript>
+    <dialog id="vote-review" aria-labelledby="vote-review-heading">
+      <h2 id="vote-review-heading">Kiểm tra lại phiếu bầu</h2>
+      <p id="vote-review-election"></p>
+      <p id="vote-review-candidate"></p>
+      <p id="vote-review-wallet"></p>
+      <p>Phiếu bầu không thể thay đổi sau khi được ghi nhận thành công.</p>
+      <button id="vote-review-back" type="button">Quay lại</button>
+      <button id="vote-review-submit" class="primary" type="button">Xác nhận bỏ phiếu</button>
+    </dialog>
+  </main>
+</body>
+</html>

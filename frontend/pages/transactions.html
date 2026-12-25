@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lịch sử giao dịch</title>
+  <script src="/js/theme.js"></script>
+  <link rel="stylesheet" href="/css/style.css">
+  <script type="module" src="/js/transactions.js"></script>
+</head>
+<body>
+  <header id="site-header"></header>
+  <main id="main-content" class="container history-main">
+    <h1 id="history-heading">Lịch sử giao dịch</h1>
+    <p id="page-status" class="notice" role="status">Đang tải dữ liệu…</p>
+    <div id="page-content" hidden>
+      <p id="history-note" class="notice" role="status" hidden></p>
+      <div id="history-body" class="changelist" hidden>
+        <div id="toolbar">
+          <form id="history-form" class="history-form">
+            <label>Mã giao dịch<input name="tx" type="search" placeholder="Nhập Transaction Hash"></label>
+            <label>Loại hoạt động
+              <select id="history-type" name="type"><option value="">Tất cả</option></select>
+            </label>
+            <label>Election ID
+              <input name="election" inputmode="numeric" pattern="[0-9]+" placeholder="Nhập ID">
+            </label>
+            <details id="history-more" class="history-more">
+              <summary>Lọc thêm theo ví hoặc ngày</summary>
+              <div class="history-extra">
+                <label>Địa chỉ ví
+                  <input name="wallet" spellcheck="false" placeholder="Địa chỉ ví">
+                </label>
+                <label>Từ ngày <input name="from" type="date"></label>
+                <label>Đến ngày <input name="to" type="date"></label>
+              </div>
+            </details>
+            <div class="history-actions">
+              <button class="primary with-icon" type="submit"><span class="icon icon-search" aria-hidden="true"></span>Lọc dữ liệu</button>
+              <button type="reset">Xóa bộ lọc</button>
+            </div>
+          </form>
+        </div>
+        <p id="filter-notice" class="notice" role="status" hidden></p>
+        <p id="history-count" class="history-count" aria-live="polite"></p>
+        <div class="table-scroll">
+          <table class="table-history">
+            <thead><tr><th scope="col">#</th><th scope="col">Transaction Hash</th><th scope="col">Loại hoạt động</th><th scope="col">Election ID</th><th scope="col">Địa chỉ ví (From)</th><th scope="col">Block Number</th><th scope="col">Gas Used</th><th scope="col">Thời gian</th><th scope="col">Trạng thái</th><th scope="col">Thao tác</th></tr></thead>
+            <tbody id="history-list"><tr><td colspan="10">Đang tải dữ liệu…</td></tr></tbody>
+          </table>
+        </div>
+        <div class="history-footer paginator">
+          <label>Hiển thị <select id="history-size"><option>10</option><option>25</option><option>50</option></select> dòng mỗi trang</label>
+          <nav id="history-pagination" class="pagination" aria-label="Phân trang giao dịch" hidden></nav>
+        </div>
+      </div>
+      <section id="transaction-details" aria-labelledby="transaction-heading" hidden>
+        <h1 id="transaction-heading">Chi tiết giao dịch</h1>
+        <div class="split">
+          <div class="table-scroll"><table class="detail-table" aria-label="Thông tin giao dịch">
+            <thead class="sr-only"><tr><th scope="col">Trường</th><th scope="col">Giá trị</th></tr></thead>
+            <tbody id="transaction-fields"></tbody>
+          </table></div>
+          <div class="table-scroll"><table class="detail-table" aria-label="Thông tin block">
+            <thead class="sr-only"><tr><th scope="col">Trường</th><th scope="col">Giá trị</th></tr></thead>
+            <tbody id="transaction-block"></tbody>
+          </table></div>
+        </div>
+        <p id="copy-status" class="copy-status" role="status" hidden></p>
+        <a class="button with-icon history-back" href="./transactions.html"><span class="icon icon-back" aria-hidden="true"></span>Quay lại danh sách</a>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
